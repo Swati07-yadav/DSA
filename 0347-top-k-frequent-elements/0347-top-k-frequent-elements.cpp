@@ -4,15 +4,15 @@ public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
         int n = nums.size();
         unordered_map<int,int> mp;
-        for(int i=0; i<n; i++){
+        for(int i=0;i<n;i++){
             mp[nums[i]]++;
         }
-        priority_queue<P,vector<P>,greater<P>> pq; // min heap
-        for(auto it  : mp){
-            int value = it.first;
+        priority_queue<P,vector<P>,greater<P>> pq;  // min heap
+        for(auto it : mp){
+            int ele = it.first;
             int freq = it.second;
-            pq.push({freq,value});
-            if(pq.size() > k){
+            pq.push({freq,ele});
+            while(pq.size() > k){
                 pq.pop();
             }
         }
